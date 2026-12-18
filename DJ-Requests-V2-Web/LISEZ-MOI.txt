@@ -1,0 +1,13 @@
+DJ REQUESTS V2 — Hébergement web sans tunnel
+
+1. Crée un dépôt GitHub (privé si souhaité), puis téléverse le contenu de ce dossier à sa racine (Dockerfile, main.go, go.mod, static, etc.).
+2. Sur https://dashboard.render.com/ crée un Web Service depuis ce dépôt. Choisis Docker, et le plan souhaité (Free pour un essai).
+3. Dans Environment, ajoute DJ_PASSWORD avec un mot de passe unique d'au moins 12 caractères. Ne le mets pas dans GitHub.
+4. Déploie. Render fournit une adresse HTTPS. Ouvre cette adresse suivie de /dj. Identifiant : dj. Mot de passe : celui choisi à l'étape 3.
+5. Le QR est généré automatiquement et pointe vers la racine publique. Teste en LTE avant la soirée.
+
+Le plan gratuit peut se mettre en veille et perdre les demandes lors d'un redémarrage ou redéploiement. Exporte le CSV régulièrement. Pour une sauvegarde durable, utilise un service avec disque persistant monté sur /app/data (ou définis DATA_DIR vers un dossier accessible en écriture sur ce disque). Le plan payant et le disque peuvent entraîner des frais. L'adresse reste stable tant que le service est conservé.
+
+Test local facultatif : Go 1.22+; définir DJ_PASSWORD puis go run . ; ouvrir http://localhost:8080/dj. Ne pas exposer ce test HTTP à Internet. Le service public doit utiliser HTTPS.
+
+Le serveur et les contrôles d'accès ont été testés localement; le déploiement Render et la connexion LTE restent à vérifier.

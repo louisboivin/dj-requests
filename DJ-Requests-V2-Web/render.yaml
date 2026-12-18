@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dj-requests
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DJ_PASSWORD
+        sync: false
